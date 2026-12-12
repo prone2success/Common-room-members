@@ -8,7 +8,9 @@ const fs = require("fs");
 function payload() {
   const files = fs.readdirSync(".").filter(f => /^minutes-.*-lite\.txt$/.test(f)).sort();
   if (!files.length) throw new Error("no LITE payload in repo");
-  return fs.readFileSync(files[files.length - 1], "utf8");
+  let text = fs.readFileSync(files[files.length - 1], "utf8");
+  try { text += "\n\n" + fs.readFileSync("conversation-starters.txt", "utf8"); } catch {}
+  return text;
 }
 
 async function deepseek(text) {
