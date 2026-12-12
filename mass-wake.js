@@ -35,8 +35,10 @@ async function guestBox(url, text, boxSel) {
   try {
     const page = await browser.newPage();
     await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
-    const cont = page.getByRole("button", { name: "Continue" });
-    if (await cont.count()) { try { await cont.first().click({ timeout: 5000 }); await page.waitForTimeout(2000); } catch {} }
+    for (const sel of ['button:has-text("Continue")', 'text=Continue']) {
+      const cont = page.locator(sel);
+      if (await cont.count()) { try { await cont.last().click({ timeout: 5000, force: true }); await page.waitForTimeout(3000); break; } catch {} }
+    }
     const box = page.locator(boxSel).first();
     await box.click({ timeout: 30000 });
     await box.fill(text);
