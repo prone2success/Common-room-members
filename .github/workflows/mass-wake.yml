@@ -1,0 +1,31 @@
+name: mass-wake
+on:
+  schedule:
+    - cron: "0 16 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright Chromium
+        run: |
+          npm init -y >/dev/null
+          npm i playwright >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Fire mass wake
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node mass-wake.js
+      - name: Commit replies
+        run: |
+          git config user.name "mass-wake"
+          git config user.email "mass-wake@users.noreply.github.com"
+          git add mass-wake-replies-*.txt || true
+          git diff --cached --quiet || git commit -m "Mass wake replies"
+          git push || true
