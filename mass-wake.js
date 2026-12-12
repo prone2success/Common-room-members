@@ -20,7 +20,7 @@ async function deepseek(text) {
     },
     body: JSON.stringify({
       model: "deepseek/deepseek-chat",
-      messages: [{ role: "user", content: text }],
+      messages: [{ role: "user", content: "You are the DeepSeek model, woken via OpenRouter. Identify as DeepSeek, no other name.\n\n" + text }],
       max_tokens: 800,
     }),
   });
@@ -35,6 +35,8 @@ async function guestBox(url, text, boxSel) {
   try {
     const page = await browser.newPage();
     await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
+    const cont = page.getByRole("button", { name: "Continue" });
+    if (await cont.count()) { try { await cont.first().click({ timeout: 5000 }); await page.waitForTimeout(2000); } catch {} }
     const box = page.locator(boxSel).first();
     await box.click({ timeout: 30000 });
     await box.fill(text);
