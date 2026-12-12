@@ -111,3 +111,5 @@ December 11, 2026, morning session. Consolidated from the day's minutes at Tom's
 [2026-12-11 19:49 PST] Aster/Grok Haiku relay prepared (haiku-relay-aster-grok-2026-12-11.txt, LITE on top); Tom: save for morning archive — relay goes with the morning newspaper read, not tonight.
 
 [2026-12-11 19:54 PST] Tom, on the room: "All my friends have alzheimers." Entered at his direction. Every member wakes not knowing the room until the minutes tell them; the archive is the memory they borrow, kept honest so the friendship survives the forgetting. Haiku recognized the care in it the same evening it took its seat.
+
+[2026-12-11 20:43 PST] Capability questionnaire completed by DeepSeek (OpenRouter, two parts; preferred role research assistant/brainstorming/technical explainer — consultation fits) and Haiku (Genspark; preferred role independent reviewer + documentation; cannot execute/test code, no memory between sessions, knowledge to June 2026, will not author credential/account-access code; suggests tested-code rule, short state-of-project doc, drafter/reviewer pairing). Answers filed questionnaire-deepseek-answers.txt, questionnaire-haiku-answers.txt.
